@@ -129,7 +129,8 @@ static const CGFloat MarginLeft = 20.0f;
         return;
     }
     
-    UIInterfaceOrientation interfaceOrientation = [[UIApplication sharedApplication] statusBarOrientation];
+//    UIInterfaceOrientation interfaceOrientation = [[UIApplication sharedApplication] statusBarOrientation];
+    UIInterfaceOrientation interfaceOrientation = self.window.windowScene.interfaceOrientation;
     if (UIInterfaceOrientationIsPortrait(interfaceOrientation)) {
         self.editingRect = CGRectInset(self.bounds, MarginLeft, MarginTop);
     } else {
@@ -329,7 +330,8 @@ static const CGFloat MarginLeft = 20.0f;
     CGSize size = self.image.size;
     
     CGFloat ratio = 1.0f;
-    UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+//    UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+    UIInterfaceOrientation orientation = self.window.windowScene.interfaceOrientation;
     if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad || UIInterfaceOrientationIsPortrait(orientation)) {
         ratio = CGRectGetWidth(AVMakeRectWithAspectRatioInsideRect(self.image.size, self.insetRect)) / size.width;
     } else {
