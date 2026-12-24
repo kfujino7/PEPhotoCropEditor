@@ -28,22 +28,19 @@
 - (UIImage *)pe_rotatedImageWithtransform:(CGAffineTransform)transform
 {
     CGSize size = self.size;
-    
-    UIGraphicsBeginImageContextWithOptions(size,
-                                           YES,                     // Opaque
-                                           self.scale);             // Use image scale
-    CGContextRef context = UIGraphicsGetCurrentContext();
-    
-    CGContextTranslateCTM(context, size.width / 2, size.height / 2);
-    CGContextConcatCTM(context, transform);
-    CGContextTranslateCTM(context, size.width / -2, size.height / -2);
-    [self drawInRect:CGRectMake(0.0f, 0.0f, size.width, size.height)];
-    
-    UIImage *rotatedImage = UIGraphicsGetImageFromCurrentImageContext();
-    
-    UIGraphicsEndImageContext();
-    
-    return rotatedImage;
+    UIGraphicsImageRendererFormat *format = [UIGraphicsImageRendererFormat defaultFormat];
+    format.opaque = YES;
+    format.scale = self.scale;
+    format.preferredRange = UIGraphicsImageRendererFormatRangeStandard;
+
+    UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:size format:format];
+    return [renderer imageWithActions:^(UIGraphicsImageRendererContext *rendererContext) {
+        CGContextRef context = rendererContext.CGContext;
+        CGContextTranslateCTM(context, size.width / 2, size.height / 2);
+        CGContextConcatCTM(context, transform);
+        CGContextTranslateCTM(context, -size.width / 2, -size.height / 2);
+        [self drawInRect:(CGRect){CGPointZero, size}];
+    }];
 }
 
 @end
