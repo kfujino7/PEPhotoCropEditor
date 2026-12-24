@@ -6,8 +6,8 @@ Pod::Spec.new do |s|
   s.social_media_url      = "https://twitter.com/k_katsumi"
   s.license               = { :type => "MIT", :file => "LICENSE" }
   s.author                = { "kishikawa katsumi" => "kishikawakatsumi@mac.com" }
-  s.source                = { :git => "https://github.com/kishikawakatsumi/PEPhotoCropEditor.git", :tag => "v#{s.version}" }
-
+  s.source 		  = { :git => "https://github.com/kfujino7/PEPhotoCropEditor.git",
+                              :branch => "master" }
   s.ios.deployment_target = "15.6"
   s.requires_arc          = true
   
